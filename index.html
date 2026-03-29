@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF8F0" />
+  <title>قوتي الخارقة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; }
+    body { min-height: 100%; min-height: 100dvh; background: #FFF8F0; overscroll-behavior-y: none; }
+    #app { direction: rtl; font-family: 'Cairo', sans-serif; background: #FFF8F0; min-height: 100vh; min-height: 100dvh; position: relative; overflow-x: hidden; }
+    .blob { position: fixed; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: 0; }
+    .b1 { width: 280px; height: 280px; background: rgba(255,200,150,0.30); top: -70px; right: -70px; }
+    .b2 { width: 240px; height: 240px; background: rgba(180,220,255,0.30); bottom: -50px; left: -60px; }
+    .b3 { width: 180px; height: 180px; background: rgba(200,240,200,0.25); top: 40%; left: 55%; }
+    .screen { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: 1.4rem 1.1rem 2.5rem; padding-top: max(env(safe-area-inset-top, 0px), 1.4rem); padding-bottom: max(env(safe-area-inset-bottom, 0px), 2.5rem); position: relative; z-index: 2; }
+    .screen.hidden { display: none !important; }
+    .s1-header { text-align: center; padding: 0.6rem 0 1.4rem; width: 100%; }
+    .s1-title { font-family: 'Cairo', sans-serif; font-size: clamp(24px, 7vw, 34px); font-weight: 900; color: #2E1A6E; line-height: 1.25; }
+    .s1-sub { font-size: clamp(14px, 4vw, 16px); color: #7A6AA0; margin-top: 7px; font-weight: 400; }
+    .powers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(9px, 2.8vw, 14px); width: 100%; max-width: 440px; }
+    .power-btn { background: #ffffff; border: 2px solid #DDD6F5; border-radius: 20px; padding: clamp(12px, 3.5vw, 18px) 6px; cursor: pointer; text-align: center; transition: transform 0.15s, box-shadow 0.15s, border-color 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 3px 12px rgba(80,60,160,0.10); -webkit-tap-highlight-color: transparent; user-select: none; }
+    .power-btn:active { transform: scale(0.95); background: #F5F2FF; }
+    .p-icon { font-size: clamp(30px, 9vw, 42px); line-height: 1; }
+    .p-label { font-size: clamp(12px, 3.6vw, 15px); font-weight: 700; color: #2E1A6E; line-height: 1.2; }
+    .back-row { width: 100%; max-width: 440px; display: flex; align-items: center; padding: 0.2rem 0 0.8rem; }
+    .back-btn { background: #F0ECFF; border: none; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; color: #5C44B0; cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 9px 18px; border-radius: 50px; transition: background 0.15s, transform 0.12s; -webkit-tap-highlight-color: transparent; user-select: none; }
+    .back-btn:active { background: #E0D8FF; transform: scale(0.97); }
+    .hero-card { background: #ffffff; border-radius: 26px; width: 100%; max-width: 440px; padding: clamp(1.1rem, 5vw, 1.8rem); box-shadow: 0 6px 28px rgba(80,60,160,0.12); border: 2px solid #EDE8FA; display: flex; flex-direction: column; align-items: center; margin-bottom: 1.1rem; }
+    .hero-icon-wrap { width: clamp(86px, 23vw, 108px); height: clamp(86px, 23vw, 108px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: clamp(44px, 12vw, 56px); margin-bottom: 12px; animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .hero-name { font-family: 'Cairo', sans-serif; font-size: clamp(32px, 9vw, 42px); font-weight: 900; color: #2E1A6E; text-align: center; line-height: 1.15; }
+    .hero-tagline { font-size: clamp(14px, 4vw, 16px); color: #7A6AA0; text-align: center; margin-top: 6px; font-weight: 400; }
+    .section-label { font-size: 12px; font-weight: 700; color: #A090CC; letter-spacing: 1.5px; width: 100%; max-width: 440px; margin-bottom: 9px; padding-right: 3px; }
+    .tips-list { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: clamp(9px, 2.8vw, 12px); padding-bottom: 1.5rem; }
+    .tip-card { background: #ffffff; border-radius: 20px; padding: clamp(12px, 4vw, 16px); display: flex; align-items: flex-start; gap: 12px; box-shadow: 0 3px 12px rgba(80,60,160,0.09); border: 2px solid #EDE8FA; animation: fade-up 0.4s ease both; }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .tip-sit { flex-shrink: 0; width: clamp(40px, 11vw, 48px); height: clamp(40px, 11vw, 48px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: clamp(20px, 6vw, 24px); }
+    .tip-body { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .tip-when { font-size: clamp(11px, 3.2vw, 13px); font-weight: 700; color: #A090CC; letter-spacing: 0.4px; }
+    .tip-how { font-size: clamp(14px, 4vw, 16px); color: #2E1A6E; line-height: 1.55; font-weight: 400; }
+    #sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+    .sp { position: absolute; border-radius: 50%; animation: sparkle 0.85s ease forwards; }
+    @keyframes sparkle { 0% { opacity: 1; transform: scale(0) translate(0,0); } 100% { opacity: 0; transform: scale(1.6) translate(var(--tx), var(--ty)); } }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="sparkles"></div>
+  <div class="screen" id="screen1">
+    <div class="s1-header">
+      <div class="s1-title">ما هي قوتك الخارقة؟ 🦸</div>
+      <div class="s1-sub">اختر/ي القوة التي تشعر أنها أكثر شيء ملكك اليوم</div>
+    </div>
+    <div class="powers-grid" id="powers-grid"></div>
+  </div>
+  <div class="screen hidden" id="screen2">
+    <div class="back-row"><button class="back-btn" id="back-btn">← رجوع</button></div>
+    <div class="hero-card">
+      <div class="hero-icon-wrap" id="r-glow"></div>
+      <div class="hero-name" id="r-name"></div>
+      <div class="hero-tagline" id="r-tagline"></div>
+    </div>
+    <div class="section-label">حين يصعب الأمر — قوتك تساعدك:</div>
+    <div class="tips-list" id="tips-list"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var powers = [
+    {icon:'🦁',label:'شجاعة',bg:'#FFF3E0',tagline:'قلبك أقوى من خوفك',
+     tips:[
+       {sit:'😨',when:'حين تخاف',how:'خذ/ي نفساً عميقاً وقل/ي لنفسك: "أستطيع. حتى لو صعب — حاولت."'},
+       {sit:'😤',when:'حين تشعر بالإحراج',how:'حتى الأبطال يشعرون بالخوف. الشجاعة هي الفعل حتى حين الخوف.'},
+       {sit:'😢',when:'حين تريد الاستسلام',how:'فكّر/ي في خطوة صغيرة واحدة يمكنك فعلها الآن. الخطوة الصغيرة أيضاً شجاعة.'}
+     ]},
+    {icon:'🎨',label:'إبداع',bg:'#FCE4EC',tagline:'خيالك أداة سحر',
+     tips:[
+       {sit:'😶',when:'حين تشعر بالوحدة',how:'اصنع/ي شيئاً — رسم، بناء، قصة. خيالك صديق دائماً موجود.'},
+       {sit:'😠',when:'حين تغضب',how:'خذ/ي ورقة وأقلاماً وارسم/ي الشعور. ستري كيف يتحول لشكل.'},
+       {sit:'😕',when:'حين لا تعرف ما تفعل',how:'اخترع/ي ثلاثة حلول غريبة — أحدها قد يكون رائعاً!'}
+     ]},
+    {icon:'💛',label:'لطف',bg:'#FFFDE7',tagline:'خيرك يعود إليك',
+     tips:[
+       {sit:'😔',when:'حين تشعر بالحزن',how:'افعل/ي معروفاً صغيراً لشخص آخر — يشعرك بالرائحة أيضاً.'},
+       {sit:'😡',when:'حين يغضب منك شخص',how:'كلمة واحدة ناعمة يمكنها تغيير كل شيء. جرب/ي الرد بابتسامة.'},
+       {sit:'🥺',when:'حين تريد أصدقاء',how:'قل/ي إطراءً حقيقياً لشخص. اللطف يجذب الأصدقاء كالمغناطيس.'}
+     ]},
+    {icon:'💪',label:'قوة',bg:'#E3F2FD',tagline:'جسد وروح قويان معاً',
+     tips:[
+       {sit:'😩',when:'حين تتعب',how:'قم/ي وتحرك/ي! 10 قفزات توقظ الجسم والعقل.'},
+       {sit:'😰',when:'حين تشعر بضغط',how:'شدّ/ي كل العضلات 5 ثوانٍ — ثم أطلق/ي. ستشعر/ين بأن كل شيء يهدأ.'},
+       {sit:'😖',when:'حين تشعر بالعجز',how:'تذكّر/ي قوة واحدة لديك. أنت أقوى مما تظن/ين.'}
+     ]},
+    {icon:'🦉',label:'حكمة',bg:'#E8F5E9',tagline:'أسئلتك تساوي الذهب',
+     tips:[
+       {sit:'😵',when:'حين تشعر بالارتباك',how:'اسأل/ي: ماذا أعرف؟ ماذا أحتاج أن أعرف أيضاً؟ معرفتك خريطتك.'},
+       {sit:'😟',when:'حين تخطئ',how:'كل خطأ يعلّم شيئاً. اسأل/ي: ماذا تعلمت؟ هذا يحول الخطأ لنجاح.'},
+       {sit:'🤔',when:'حين تحتاج الاختيار',how:'اكتب/ي في رأسك جانبين — ثم اسأل/ي: ماذا يقول قلبي؟'}
+     ]},
+    {icon:'✨',label:'فرح',bg:'#FFFDE7',tagline:'ضوؤك معدٍ',
+     tips:[
+       {sit:'😞',when:'حين تشعر بالحزن',how:'فكّر/ي في ثلاثة أشياء صغيرة جعلتك تبتسم هذا الأسبوع.'},
+       {sit:'😐',when:'حين اليوم رمادي',how:'شغّل/ي أغنية تحبها واقفز/ي للحظة — جسدك يرفع مزاجك.'},
+       {sit:'😣',when:'حين تشعر بالتعثر',how:'جد/ي شيئاً ممتعاً واحداً لتفعله اليوم. الفرح الصغير يفتح أبواباً كبيرة.'}
+     ]},
+    {icon:'🌸',label:'محبة',bg:'#FCE4EC',tagline:'قلبك يشعر بكل شيء',
+     tips:[
+       {sit:'😿',when:'حين يحزن شخص آخر',how:'فقط اجلس/ي بجانبه/ها وقل/ي: "أنا هنا." أحياناً هذا هو الأهم.'},
+       {sit:'😔',when:'حين تشعر بالوحدة',how:'توجّه/ي لشخص تهتم/ين به — المحبة تعود.'},
+       {sit:'😤',when:'حين شجار مع صديق',how:'تخيّل/ي كيف يشعر من جانبه/ها. المحبة الحقيقية تتغلب على الغضب.'}
+     ]},
+    {icon:'🌊',label:'هدوء',bg:'#E3F2FD',tagline:'تنفسك هو مرساتك',
+     tips:[
+       {sit:'😫',when:'حين كل شيء في وقت واحد',how:'4 ثوانٍ شهيق — 4 ثوانٍ زفير. خمس مرات. الجسم يخرج للهدوء.'},
+       {sit:'😱',when:'حين خوف كبير',how:'ضع/ي يداً على القلب — أشعر/ي به ينبض. أنت بخير.'},
+       {sit:'🌀',when:'حين الأفكار لا تتوقف',how:'انتبه/ي لـ5 أشياء تراها، 4 تشعر بها، 3 تسمعها. هذا يوقف الدوار.'}
+     ]},
+    {icon:'🔭',label:'فضول',bg:'#EDE7F6',tagline:'الأسئلة مفاتيح لعوالم',
+     tips:[
+       {sit:'😒',when:'حين يسود الملل',how:'اختر/ي شيئاً قريباً واسأل/ي: لماذا هو هكذا؟ فجأة كل شيء مثير.'},
+       {sit:'😟',when:'حين تشعر بالتعثر',how:'اسأل/ي: "ماذا آخر ممكن؟" الفضول يجد أبواباً لم نرها.'},
+       {sit:'😤',when:'حين يضايقك شخص',how:'اسأل/ي في قلبك: "لماذا يفعل/تفعل هذا؟" — الفضول يقلل الغضب.'}
+     ]}
+  ];
+  var spColors=['#FFD700','#FF9AA2','#B5EAD7','#C7CEEA','#FFDAC1','#E2F0CB'];
+  function burst(x,y){
+    var sp=document.getElementById('sparkles');sp.innerHTML='';
+    for(var i=0;i<18;i++){
+      var el=document.createElement('div');el.className='sp';
+      var sz=Math.random()*10+6;var ang=(i/18)*Math.PI*2;var dist=Math.random()*100+50;
+      el.style.cssText='width:'+sz+'px;height:'+sz+'px;background:'+spColors[i%spColors.length]+';top:'+(y-sz/2)+'px;left:'+(x-sz/2)+'px;--tx:'+(Math.cos(ang)*dist)+'px;--ty:'+(Math.sin(ang)*dist)+'px;animation-delay:'+(i*0.03)+'s';
+      sp.appendChild(el);
+    }
+    setTimeout(function(){sp.innerHTML='';},1100);
+  }
+  function showPower(p,btn){
+    var r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
+    document.getElementById('screen1').classList.add('hidden');
+    var s2=document.getElementById('screen2');s2.classList.remove('hidden');window.scrollTo(0,0);
+    var glow=document.getElementById('r-glow');glow.style.background=p.bg;glow.textContent=p.icon;
+    document.getElementById('r-name').textContent=p.label;
+    document.getElementById('r-tagline').textContent=p.tagline;
+    var list=document.getElementById('tips-list');list.innerHTML='';
+    for(var i=0;i<p.tips.length;i++){
+      (function(t,delay){
+        var card=document.createElement('div');card.className='tip-card';card.style.animationDelay=delay+'s';
+        card.innerHTML='<div class="tip-sit" style="background:'+p.bg+'">'+t.sit+'</div><div class="tip-body"><div class="tip-when">'+t.when+'</div><div class="tip-how">'+t.how+'</div></div>';
+        list.appendChild(card);
+      })(p.tips[i],i*0.1);
+    }
+  }
+  function goBack(){document.getElementById('screen2').classList.add('hidden');document.getElementById('screen1').classList.remove('hidden');window.scrollTo(0,0);}
+  function init(){
+    var g=document.getElementById('powers-grid');
+    for(var i=0;i<powers.length;i++){
+      (function(p){
+        var btn=document.createElement('div');btn.className='power-btn';
+        btn.innerHTML='<span class="p-icon">'+p.icon+'</span><span class="p-label">'+p.label+'</span>';
+        btn.addEventListener('click',function(){showPower(p,btn);});
+        g.appendChild(btn);
+      })(powers[i]);
+    }
+    document.getElementById('back-btn').addEventListener('click',goBack);
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+</body>
+</html>
